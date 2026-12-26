@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Rendered User Canvas Component Styles & Selection Outlines
+   ========================================================================== */
+
+.cs-node-hovered {
+  outline: 1.5px dashed rgba(217, 83, 47, 0.55) !important;
+  outline-offset: -1px;
+}
+
+.cs-node-selected {
+  outline: 2px solid #d9532f !important;
+  outline-offset: -1px;
+}
+
+.cs-node-canvas-selected {
+  outline: 2px solid #0f766e !important;
+  outline-offset: -1px;
+}
+
+.cs-empty-dropzone {
+  min-height: 84px;
+  border: 1.5px dashed rgba(15, 118, 110, 0.36);
+  border-radius: 8px;
+  background: rgba(15, 118, 110, 0.04);
+  color: #0f766e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 16px;
+  text-align: center;
+  width: 100%;
+}
+
+/* Editable typography highlight */
+.cs-editable-active {
+  outline: 2px solid rgba(15, 118, 110, 0.65);
+  outline-offset: 2px;
+  border-radius: 4px;
+  cursor: text !important;
+}
+
+/* Columns grid with viewport-aware collapse */
+.cs-columns-grid {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cs-frame-shell--mobile .cs-columns-grid {
+  grid-template-columns: 1fr !important;
+}
+
+.cs-frame-shell--tablet .cs-columns-grid[data-cols='4'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.cs-frame-shell--mobile .cs-flex-row {
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+/* Canvas media figures */
+.cs-img-figure {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cs-img-caption {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+/* Canvas Buttons */
+.cs-canvas-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.cs-canvas-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* Metric Card */
+.cs-metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+.cs-metric-value {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-metric-label {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.72;
+}
+
+.cs-metric-trend {
+  font-size: 11.5px;
+  font-weight: 700;
+}
