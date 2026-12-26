@@ -41,7 +41,7 @@ export const ImageBlock: UserComponent<ImageBlockProps> = ({
         }
       }}
       className="cs-img-figure"
-      style={{ alignItems: 'center' }}
+      style={{ alignItems: 'center', minWidth: 0, maxWidth: '100%' }}
     >
       <div
         style={{

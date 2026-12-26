@@ -63,7 +63,7 @@ function CreativeTemplate() {
             paddingRight={0}
             paddingBottom={0}
             paddingLeft={0}
-            width="100%"
+            width="62%"
           >
             <Element
               id="cr-hero-badge"
@@ -81,8 +81,8 @@ function CreativeTemplate() {
               is={Heading}
               text="告别方方正正，让界面像贴纸一样鲜活灵动"
               tag="h1"
-              fontSize={36}
-              lineHeight={1.18}
+              fontSize={34}
+              lineHeight={1.2}
               custom={{
                 motion: { entrance: 'fade-up', duration: 0.65, delay: 0.15, easing: 'smooth' },
               }}
@@ -91,7 +91,7 @@ function CreativeTemplate() {
               id="cr-hero-desc"
               is={TextBlock}
               text="点击任意组件即可切换右侧「样式 / 动效 / 造型」三栏面板；右侧星爆图片按钮启用了透明通道 Alpha 检测，鼠标移到透明角落不会触发点击！"
-              fontSize={14.5}
+              fontSize={14}
               custom={{
                 motion: { entrance: 'fade-up', duration: 0.65, delay: 0.25, easing: 'smooth' },
               }}
@@ -102,7 +102,8 @@ function CreativeTemplate() {
               canvas
               direction="row"
               align="center"
-              gap={16}
+              wrap="wrap"
+              gap={12}
               paddingTop={4}
               paddingRight={0}
               paddingBottom={0}
@@ -114,7 +115,7 @@ function CreativeTemplate() {
                 is={ShapeButton}
                 mode="image"
                 imageSrc={STICKER_BUTTON_PRESETS[1].dataUrl}
-                size={195}
+                size={156}
                 hitThreshold={24}
                 align="left"
                 clickMessage="命中云朵气泡实体区域！透明角落不会触发。"
@@ -128,7 +129,7 @@ function CreativeTemplate() {
                 is={ShapeButton}
                 mode="image"
                 imageSrc={STICKER_BUTTON_PRESETS[0].dataUrl}
-                size={156}
+                size={122}
                 hitThreshold={24}
                 align="left"
                 clickMessage="命中星爆印章实体！透明角自动穿透。"
@@ -148,7 +149,7 @@ function CreativeTemplate() {
             paddingRight={0}
             paddingBottom={0}
             paddingLeft={0}
-            width="82%"
+            width="38%"
           >
             <Element
               id="cr-hero-arch-img"
@@ -223,7 +224,7 @@ function CreativeTemplate() {
             }}
           >
             <BadgeBlock text="造型面板" bgColor="#e6f4f1" textColor="#0f766e" />
-            <Heading text="12 种非方正造型" tag="h3" fontSize={19} />
+            <Heading text="12 种有机造型" tag="h3" fontSize={18} />
             <TextBlock
               text="圆斑、拱门、鹅卵石、六边形、八角切角、菱形、斜切、票券与星爆，并同步裁剪可按区域。"
               fontSize={13}
@@ -252,7 +253,7 @@ function CreativeTemplate() {
             }}
           >
             <BadgeBlock text="动效面板" bgColor="#f5b841" textColor="#16181d" />
-            <Heading text="入场 · 悬停 · 循环" tag="h3" fontSize={19} color="#ffffff" />
+            <Heading text="入场·悬停·循环" tag="h3" fontSize={18} color="#ffffff" />
             <TextBlock
               text="选中任意元素切换右侧「动效」标签，可调时长、延迟、缓动曲线、滚动入视口触发，一键重放预览。"
               fontSize={13}

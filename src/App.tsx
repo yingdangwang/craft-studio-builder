@@ -10,7 +10,7 @@ import { StarterTemplateFrame } from './templates/StarterTemplates'
 import { studioResolver } from './user-components'
 import { duplicateNode } from './utils/nodeHelpers'
 
-const STORAGE_KEY = 'craft-studio-builder:v2'
+const STORAGE_KEY = 'craft-studio-builder:v3'
 
 function StudioWorkspace({
   viewport,
