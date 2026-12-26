@@ -154,22 +154,27 @@
    ========================================================================== */
 [data-cs-shape='pill'] {
   border-radius: 9999px !important;
+  overflow: hidden;
 }
 
 [data-cs-shape='blob-a'] {
   border-radius: 62% 38% 54% 46% / 44% 58% 42% 56% !important;
+  overflow: hidden;
 }
 
 [data-cs-shape='blob-b'] {
   border-radius: 42% 58% 36% 64% / 56% 38% 62% 44% !important;
+  overflow: hidden;
 }
 
 [data-cs-shape='arch'] {
   border-radius: 999px 999px 24px 24px !important;
+  overflow: hidden;
 }
 
 [data-cs-shape='pebble'] {
   border-radius: 38% 62% 48% 52% / 52% 44% 56% 48% !important;
+  overflow: hidden;
 }
 
 [data-cs-shape='hex'] {

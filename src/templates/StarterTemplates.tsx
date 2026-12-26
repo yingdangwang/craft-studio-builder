@@ -207,8 +207,8 @@ function CreativeTemplate() {
             is={CardCanvas}
             canvas
             background="#ffffff"
-            padding={24}
-            gap={12}
+            padding={32}
+            gap={10}
             shadow="md"
             borderRadius={28}
             custom={{
@@ -223,10 +223,10 @@ function CreativeTemplate() {
             }}
           >
             <BadgeBlock text="造型面板" bgColor="#e6f4f1" textColor="#0f766e" />
-            <Heading text="12 种非方正造型" tag="h3" fontSize={20} />
+            <Heading text="12 种非方正造型" tag="h3" fontSize={19} />
             <TextBlock
-              text="支持圆斑、拱门、鹅卵石、六边形、八角切角、菱形、斜切、票券缺口与星爆，并同步裁剪可点击区域。"
-              fontSize={13.5}
+              text="圆斑、拱门、鹅卵石、六边形、八角切角、菱形、斜切、票券与星爆，并同步裁剪可按区域。"
+              fontSize={13}
             />
           </Element>
 
@@ -235,8 +235,8 @@ function CreativeTemplate() {
             is={CardCanvas}
             canvas
             background="#16181d"
-            padding={24}
-            gap={12}
+            padding={28}
+            gap={10}
             shadow="md"
             borderRadius={28}
             borderWidth={0}
@@ -252,10 +252,10 @@ function CreativeTemplate() {
             }}
           >
             <BadgeBlock text="动效面板" bgColor="#f5b841" textColor="#16181d" />
-            <Heading text="入场 · 悬停 · 循环" tag="h3" fontSize={20} color="#ffffff" />
+            <Heading text="入场 · 悬停 · 循环" tag="h3" fontSize={19} color="#ffffff" />
             <TextBlock
               text="选中任意元素切换右侧「动效」标签，可调时长、延迟、缓动曲线、滚动入视口触发，一键重放预览。"
-              fontSize={13.5}
+              fontSize={13}
               color="#c8ccd4"
             />
           </Element>
@@ -265,8 +265,8 @@ function CreativeTemplate() {
             is={CardCanvas}
             canvas
             background="#f4e6e1"
-            padding={22}
-            gap={10}
+            padding={32}
+            gap={8}
             shadow="sm"
             borderRadius={28}
             borderColor="#e9cdc3"
@@ -284,10 +284,10 @@ function CreativeTemplate() {
             <ShapeButton
               mode="svg"
               svgShape="cloud"
-              label="SVG 矢量异形"
+              label="云朵按钮"
               bgColor="#0f766e"
               textColor="#ffffff"
-              size={185}
+              size={180}
               clickMessage="命中了 SVG 矢量云朵路径区域！"
             />
             <TextBlock
