@@ -9,6 +9,11 @@ import {
   Move,
   Trash2,
 } from 'lucide-react'
+import {
+  EASING_MAP,
+  type MotionConfig,
+  type ShapeConfig,
+} from '../../utils/motionAndShape'
 import { duplicateNode, moveNodeOrder } from '../../utils/nodeHelpers'
 
 export function RenderNode({ render }: { render: ReactNode }) {
@@ -26,6 +31,9 @@ export function RenderNode({ render }: { render: ReactNode }) {
     deletable,
     parent,
     isCanvas,
+    motion,
+    shape,
+    isCustomShape,
     connectors: { drag },
   } = useNode((node) => ({
     isHover: node.events.hovered,
@@ -35,9 +43,13 @@ export function RenderNode({ render }: { render: ReactNode }) {
     deletable: query.node(node.id).isDeletable(),
     parent: node.data.parent,
     isCanvas: node.data.isCanvas,
+    motion: node.data.custom?.motion as MotionConfig | undefined,
+    shape: node.data.custom?.shape as ShapeConfig | undefined,
+    isCustomShape: Boolean(node.data.custom?.isCustomShape),
   }))
 
   const pillRef = useRef<HTMLDivElement | null>(null)
+  const isNonRect = Boolean(isCustomShape || (shape?.preset && shape.preset !== 'rect'))
 
   const syncPillPos = useCallback(() => {
     const pill = pillRef.current
@@ -49,26 +61,97 @@ export function RenderNode({ render }: { render: ReactNode }) {
     pill.style.left = `${left}px`
   }, [dom])
 
+  // Apply universal motion & organic shape attributes directly on the DOM node
+  // so they render identically inside editor, preview, AND exported static HTML!
+  useEffect(() => {
+    if (!dom || id === ROOT_NODE) return
+
+    const m = motion || {}
+    if (m.entrance && m.entrance !== 'none') {
+      dom.setAttribute('data-cs-anim', m.entrance)
+      dom.style.setProperty('--cs-anim-dur', `${m.duration ?? 0.65}s`)
+      dom.style.setProperty('--cs-anim-delay', `${m.delay ?? 0}s`)
+      dom.style.setProperty('--cs-anim-ease', EASING_MAP[m.easing || 'spring'])
+      if (m.scrollTrigger) {
+        dom.setAttribute('data-cs-scroll', 'true')
+      } else {
+        dom.removeAttribute('data-cs-scroll')
+      }
+    } else {
+      dom.removeAttribute('data-cs-anim')
+      dom.removeAttribute('data-cs-scroll')
+    }
+
+    if (m.hover && m.hover !== 'none') {
+      dom.setAttribute('data-cs-hover', m.hover)
+    } else {
+      dom.removeAttribute('data-cs-hover')
+    }
+
+    if (m.ambient && m.ambient !== 'none') {
+      dom.setAttribute('data-cs-ambient', m.ambient)
+    } else {
+      dom.removeAttribute('data-cs-ambient')
+    }
+
+    const s = shape || {}
+    if (s.preset && s.preset !== 'rect') {
+      dom.setAttribute('data-cs-shape', s.preset)
+    } else {
+      dom.removeAttribute('data-cs-shape')
+    }
+
+    const rot = s.rotate ?? 0
+    dom.style.setProperty('--cs-rotate', `${rot}deg`)
+    if (rot !== 0) {
+      dom.setAttribute('data-cs-rotated', 'true')
+    } else {
+      dom.removeAttribute('data-cs-rotated')
+    }
+  }, [dom, id, motion, shape])
+
+  // Replay entrance animation cleanly when triggered from inspector or topbar
+  useEffect(() => {
+    if (!dom || id === ROOT_NODE) return
+    const handleReplay = (e: Event) => {
+      const targetId = (e as CustomEvent<{ nodeId: string | null }>).detail?.nodeId
+      if (targetId && targetId !== id) return
+      const anim = dom.getAttribute('data-cs-anim')
+      if (!anim) return
+      dom.classList.remove('cs-scroll-wait')
+      dom.removeAttribute('data-cs-anim')
+      void dom.offsetWidth
+      dom.setAttribute('data-cs-anim', anim)
+    }
+    window.addEventListener('cs-replay-motion', handleReplay)
+    return () => window.removeEventListener('cs-replay-motion', handleReplay)
+  }, [dom, id])
+
+  // Silhouette-hugging selection outlines for non-rectangular/image-button nodes
   useEffect(() => {
     if (!dom) return
-    const activeCls = isCanvas ? 'cs-node-canvas-selected' : 'cs-node-selected'
-    if (!enabled) {
-      dom.classList.remove('cs-node-hovered', 'cs-node-selected', 'cs-node-canvas-selected')
-      return
+    const clearAll = () => {
+      dom.classList.remove(
+        'cs-node-hovered',
+        'cs-node-selected',
+        'cs-node-canvas-selected',
+        'cs-shape-node-hovered',
+        'cs-shape-node-selected',
+      )
     }
+    clearAll()
+    if (!enabled) return
     if (isActive) {
-      dom.classList.add(activeCls)
-      dom.classList.remove('cs-node-hovered')
+      if (isNonRect) {
+        dom.classList.add('cs-shape-node-selected')
+      } else {
+        dom.classList.add(isCanvas ? 'cs-node-canvas-selected' : 'cs-node-selected')
+      }
     } else if (isHover) {
-      dom.classList.add('cs-node-hovered')
-      dom.classList.remove('cs-node-selected', 'cs-node-canvas-selected')
-    } else {
-      dom.classList.remove('cs-node-hovered', 'cs-node-selected', 'cs-node-canvas-selected')
+      dom.classList.add(isNonRect ? 'cs-shape-node-hovered' : 'cs-node-hovered')
     }
-    return () => {
-      dom.classList.remove('cs-node-hovered', 'cs-node-selected', 'cs-node-canvas-selected')
-    }
-  }, [dom, isActive, isHover, isCanvas, enabled])
+    return clearAll
+  }, [dom, isActive, isHover, isCanvas, enabled, isNonRect])
 
   useEffect(() => {
     if (!enabled || (!isActive && !isHover) || !dom) return

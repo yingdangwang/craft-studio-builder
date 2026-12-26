@@ -884,3 +884,119 @@ textarea {
     width: 264px;
   }
 }
+
+/* Right Inspector 3-Tab Switcher (样式 / 动效 / 造型) */
+.cs-ins-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 6px 12px;
+  gap: 5px;
+  border-bottom: 1px solid var(--cs-border);
+  background: var(--cs-bg-subtle);
+}
+
+.cs-ins-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--cs-ink-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.cs-ins-tab:hover {
+  color: var(--cs-ink);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.cs-ins-tab--active {
+  background: #ffffff;
+  color: var(--cs-accent);
+  border-color: var(--cs-border);
+  box-shadow: 0 1px 2px rgba(15, 18, 24, 0.06);
+}
+
+/* Visual Shape Preset Grid */
+.cs-shape-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cs-shape-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 3px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--cs-border);
+  background: #ffffff;
+  color: var(--cs-ink-secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.cs-shape-btn:hover {
+  border-color: var(--cs-border-strong);
+  color: var(--cs-ink);
+}
+
+.cs-shape-btn--active {
+  border-color: var(--cs-accent);
+  background: var(--cs-accent-soft);
+  color: var(--cs-accent);
+}
+
+/* Compact Chip Picker for Motion Options */
+.cs-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.cs-chip-btn {
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid var(--cs-border);
+  background: #ffffff;
+  color: var(--cs-ink-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.cs-chip-btn:hover {
+  border-color: var(--cs-border-strong);
+  color: var(--cs-ink);
+}
+
+.cs-chip-btn--active {
+  border-color: var(--cs-accent);
+  background: var(--cs-accent-soft);
+  color: var(--cs-accent);
+}
+
+/* Hit-test feedback badge */
+.cs-hit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(15, 118, 110, 0.1);
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 700;
+}

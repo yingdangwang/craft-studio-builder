@@ -8,6 +8,8 @@ import {
   Image as ImageIcon,
   Minus,
   MousePointerClick,
+  Repeat2,
+  Sparkles,
   SquareStack,
   Tag,
   Type,
@@ -20,7 +22,9 @@ import {
   Container,
   Heading,
   ImageBlock,
+  MarqueeBlock,
   MetricCard,
+  ShapeButton,
   Spacer,
   TextBlock,
 } from '../../user-components'
@@ -35,6 +39,25 @@ interface ToolboxEntry {
 }
 
 const GROUPS: { title: string; items: ToolboxEntry[] }[] = [
+  {
+    title: '创意异形与动效',
+    items: [
+      {
+        key: 'shape-button',
+        label: '异形图片按钮',
+        sub: '透明角不可点',
+        icon: <Sparkles size={15} />,
+        createNode: () => <ShapeButton mode="image" size={180} />,
+      },
+      {
+        key: 'marquee',
+        label: '无缝跑马灯',
+        sub: '滚动字幕条',
+        icon: <Repeat2 size={15} />,
+        createNode: () => <MarqueeBlock speed={18} />,
+      },
+    ],
+  },
   {
     title: '布局与容器（支持自由嵌套）',
     items: [

@@ -10,7 +10,7 @@ import { StarterTemplateFrame } from './templates/StarterTemplates'
 import { studioResolver } from './user-components'
 import { duplicateNode } from './utils/nodeHelpers'
 
-const STORAGE_KEY = 'craft-studio-builder:v1'
+const STORAGE_KEY = 'craft-studio-builder:v2'
 
 function StudioWorkspace({
   viewport,
@@ -165,7 +165,7 @@ function StudioWorkspace({
 
 export default function App() {
   const [viewport, setViewport] = useState<ViewportMode>('desktop')
-  const [templateId, setTemplateId] = useState<TemplateId>('saas')
+  const [templateId, setTemplateId] = useState<TemplateId>('creative')
   const [savedJson, setSavedJson] = useState<string | null>(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY)

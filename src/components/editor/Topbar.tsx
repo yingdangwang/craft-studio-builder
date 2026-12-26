@@ -6,6 +6,7 @@ import {
   Eye,
   Monitor,
   PencilLine,
+  Play,
   Redo2,
   Shapes,
   Smartphone,
@@ -13,10 +14,11 @@ import {
   Undo2,
   Upload,
 } from 'lucide-react'
+import { triggerReplayMotion } from '../../utils/motionAndShape'
 import { exportStaticHtml } from '../../utils/nodeHelpers'
 
 export type ViewportMode = 'desktop' | 'tablet' | 'mobile'
-export type TemplateId = 'saas' | 'ecommerce' | 'portfolio' | 'blank'
+export type TemplateId = 'creative' | 'saas' | 'ecommerce' | 'portfolio' | 'blank'
 
 interface TopbarProps {
   viewport: ViewportMode
@@ -90,6 +92,7 @@ export function Topbar({
             value={templateId}
             onChange={(e) => onTemplateChange(e.target.value as TemplateId)}
           >
+            <option value="creative">创意异形动效页</option>
             <option value="saas">SaaS 产品落地页</option>
             <option value="ecommerce">电商美学专题页</option>
             <option value="portfolio">设计工作室作品集</option>
@@ -152,6 +155,20 @@ export function Topbar({
       </div>
 
       <div className="cs-topbar-group">
+        <button
+          id="cs-btn-replay-all"
+          type="button"
+          className="cs-btn"
+          title="重放整页入场动效"
+          onClick={() => {
+            triggerReplayMotion()
+            onToast('已重放整页入场动效')
+          }}
+        >
+          <Play size={12} />
+          <span>重放动效</span>
+        </button>
+
         <button
           id="cs-btn-preview-toggle"
           type="button"

@@ -1,9 +1,23 @@
-import { createElement } from 'react'
+import { createElement, useState } from 'react'
 import { ROOT_NODE, useEditor } from '@craftjs/core'
-import { Copy, CornerLeftUp, Layers, Trash2 } from 'lucide-react'
+import {
+  Copy,
+  CornerLeftUp,
+  Layers,
+  Palette,
+  Shapes,
+  Sparkles,
+  Trash2,
+} from 'lucide-react'
 import { duplicateNode } from '../../utils/nodeHelpers'
+import type { MotionConfig, ShapeConfig } from '../../utils/motionAndShape'
+import { MotionPanel, ShapePanel } from '../inspector/MotionShapePanels'
+
+type InspectorTab = 'style' | 'motion' | 'shape'
 
 export function SettingsPanel() {
+  const [tab, setTab] = useState<InspectorTab>('style')
+
   const { selected, actions, query } = useEditor((state, q) => {
     const currentNodeId = q.getEvent('selected').first()
     if (!currentNodeId || !state.nodes[currentNodeId]) {
@@ -20,6 +34,8 @@ export function SettingsPanel() {
         parent: node.data.parent,
         isCanvas: node.data.isCanvas,
         settings: node.related?.settings,
+        motion: node.data.custom?.motion as MotionConfig | undefined,
+        shape: node.data.custom?.shape as ShapeConfig | undefined,
         isDeletable: currentNodeId !== ROOT_NODE && q.node(currentNodeId).isDeletable(),
       },
     }
@@ -30,18 +46,18 @@ export function SettingsPanel() {
       <div className="cs-sidebar-right">
         <div className="cs-inspector-head">
           <div className="cs-inspector-title-wrap">
-            <div className="cs-inspector-eyebrow">样式装修面板</div>
+            <div className="cs-inspector-eyebrow">样式 · 动效 · 造型面板</div>
             <div className="cs-inspector-title">未选中组件</div>
           </div>
         </div>
         <div className="cs-empty-inspector">
           <div className="cs-empty-tips">
-            <strong>高自由度操作技巧</strong>
+            <strong>高自由度动效 &amp; 异形技巧</strong>
             <ul>
-              <li>点击画布中的任意元素，右侧自动加载精细样式参数。</li>
-              <li><strong>双击</strong>标题或正文文字即可在画布上直接改字。</li>
-              <li>选中卡片或自由容器后，可从左侧拖入任意组件嵌套排布。</li>
-              <li>支持 <code>Ctrl/Cmd + Z</code> 撤销、复制整棵子树与导出静态 HTML。</li>
+              <li>点击任意组件，右侧可切换 <strong>样式 / 动效 / 造型</strong> 三个面板。</li>
+              <li><strong>动效面板</strong>：支持入场动画、滚动触发、悬停微交互与常驻循环。</li>
+              <li><strong>造型面板</strong>：一键把方正容器变成圆斑、拱门、票券、六边形或星爆，且裁剪可按区域。</li>
+              <li><strong>异形图片按钮</strong>：上传透明 PNG/SVG 后自动启用像素级 Alpha 命中检测，透明角落不可误触。</li>
             </ul>
           </div>
           <button
@@ -101,11 +117,67 @@ export function SettingsPanel() {
         </div>
       </div>
 
+      {selected.id !== ROOT_NODE && (
+        <div className="cs-ins-tabs" role="tablist" aria-label="属性分类">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'style'}
+            className={`cs-ins-tab ${tab === 'style' ? 'cs-ins-tab--active' : ''}`}
+            onClick={() => setTab('style')}
+          >
+            <Palette size={12} />
+            <span>样式</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'motion'}
+            className={`cs-ins-tab ${tab === 'motion' ? 'cs-ins-tab--active' : ''}`}
+            onClick={() => setTab('motion')}
+          >
+            <Sparkles size={12} />
+            <span>动效</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'shape'}
+            className={`cs-ins-tab ${tab === 'shape' ? 'cs-ins-tab--active' : ''}`}
+            onClick={() => setTab('shape')}
+          >
+            <Shapes size={12} />
+            <span>造型</span>
+          </button>
+        </div>
+      )}
+
       <div className="cs-inspector-scroll">
-        {selected.settings ? (
-          createElement(selected.settings)
+        {selected.id === ROOT_NODE || tab === 'style' ? (
+          selected.settings ? (
+            createElement(selected.settings)
+          ) : (
+            <div style={{ fontSize: 12.5, color: '#6b7280' }}>此节点暂无可配置属性。</div>
+          )
+        ) : tab === 'motion' ? (
+          <MotionPanel
+            nodeId={selected.id}
+            value={selected.motion}
+            onChange={(next) =>
+              actions.setCustom(selected.id, (c: Record<string, unknown>) => {
+                c.motion = next
+              })
+            }
+          />
         ) : (
-          <div style={{ fontSize: 12.5, color: '#6b7280' }}>此节点暂无可配置属性。</div>
+          <ShapePanel
+            value={selected.shape}
+            onChange={(next) =>
+              actions.setCustom(selected.id, (c: Record<string, unknown>) => {
+                c.shape = next
+              })
+            }
+          />
         )}
       </div>
     </div>

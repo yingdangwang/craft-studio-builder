@@ -33,8 +33,18 @@ export function compressImageFile(
   file: File,
   maxWidth = 1200,
   quality = 0.82,
+  preserveAlpha = false,
 ): Promise<string> {
   return new Promise((resolve, reject) => {
+    // Keep SVG files untouched so vector paths and transparency remain lossless.
+    if (preserveAlpha && file.type === 'image/svg+xml') {
+      const svgReader = new FileReader()
+      svgReader.onerror = () => reject(new Error('读取 SVG 失败'))
+      svgReader.onload = () => resolve(String(svgReader.result || ''))
+      svgReader.readAsDataURL(file)
+      return
+    }
+
     const reader = new FileReader()
     reader.onerror = () => reject(new Error('读取图片失败'))
     reader.onload = () => {
@@ -59,7 +69,13 @@ export function compressImageFile(
         }
         ctx.drawImage(img, 0, 0, w, h)
         try {
-          resolve(canvas.toDataURL('image/jpeg', quality))
+          const keepTransparency =
+            preserveAlpha || file.type === 'image/png' || file.type === 'image/webp'
+          if (keepTransparency) {
+            resolve(canvas.toDataURL('image/png'))
+          } else {
+            resolve(canvas.toDataURL('image/jpeg', quality))
+          }
         } catch {
           resolve(src)
         }

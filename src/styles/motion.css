@@ -1,0 +1,332 @@
+/* ==========================================================================
+   Universal Motion System & Organic Non-Rectangular Shapes
+   (Shared across live editor canvas, preview mode, AND static HTML export)
+   ========================================================================== */
+
+:root {
+  --cs-anim-dur: 0.65s;
+  --cs-anim-delay: 0s;
+  --cs-anim-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --cs-rotate: 0deg;
+}
+
+/* Entrance Keyframes */
+@keyframes cs-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cs-fade-up {
+  from { opacity: 0; transform: translate3d(0, 28px, 0) rotate(var(--cs-rotate, 0deg)); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--cs-rotate, 0deg)); }
+}
+
+@keyframes cs-fade-down {
+  from { opacity: 0; transform: translate3d(0, -28px, 0) rotate(var(--cs-rotate, 0deg)); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--cs-rotate, 0deg)); }
+}
+
+@keyframes cs-slide-left {
+  from { opacity: 0; transform: translate3d(-34px, 0, 0) rotate(var(--cs-rotate, 0deg)); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--cs-rotate, 0deg)); }
+}
+
+@keyframes cs-slide-right {
+  from { opacity: 0; transform: translate3d(34px, 0, 0) rotate(var(--cs-rotate, 0deg)); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) rotate(var(--cs-rotate, 0deg)); }
+}
+
+@keyframes cs-zoom-in {
+  from { opacity: 0; transform: scale(0.84) rotate(var(--cs-rotate, 0deg)); }
+  to { opacity: 1; transform: scale(1) rotate(var(--cs-rotate, 0deg)); }
+}
+
+@keyframes cs-flip-up {
+  from { opacity: 0; transform: perspective(700px) rotateX(18deg) translateY(20px); }
+  to { opacity: 1; transform: perspective(700px) rotateX(0deg) translateY(0); }
+}
+
+/* Ambient Continuous Loops */
+@keyframes cs-ambient-float {
+  0%, 100% { transform: translateY(0px) rotate(var(--cs-rotate, 0deg)); }
+  50% { transform: translateY(-7px) rotate(var(--cs-rotate, 0deg)); }
+}
+
+@keyframes cs-ambient-breathe {
+  0%, 100% { transform: scale(1) rotate(var(--cs-rotate, 0deg)); }
+  50% { transform: scale(1.028) rotate(var(--cs-rotate, 0deg)); }
+}
+
+@keyframes cs-ambient-wiggle {
+  0%, 100% { transform: rotate(calc(var(--cs-rotate, 0deg) - 2deg)); }
+  50% { transform: rotate(calc(var(--cs-rotate, 0deg) + 2deg)); }
+}
+
+/* Active Entrance Animations */
+[data-cs-anim='fade']:not(.cs-scroll-wait) {
+  animation: cs-fade var(--cs-anim-dur) var(--cs-anim-ease) var(--cs-anim-delay) both;
+}
+[data-cs-anim='fade-up']:not(.cs-scroll-wait) {
+  animation: cs-fade-up var(--cs-anim-dur) var(--cs-anim-ease) var(--cs-anim-delay) both;
+}
+[data-cs-anim='fade-down']:not(.cs-scroll-wait) {
+  animation: cs-fade-down var(--cs-anim-dur) var(--cs-anim-ease) var(--cs-anim-delay) both;
+}
+[data-cs-anim='slide-left']:not(.cs-scroll-wait) {
+  animation: cs-slide-left var(--cs-anim-dur) var(--cs-anim-ease) var(--cs-anim-delay) both;
+}
+[data-cs-anim='slide-right']:not(.cs-scroll-wait) {
+  animation: cs-slide-right var(--cs-anim-dur) var(--cs-anim-ease) var(--cs-anim-delay) both;
+}
+[data-cs-anim='zoom-in']:not(.cs-scroll-wait) {
+  animation: cs-zoom-in var(--cs-anim-dur) var(--cs-anim-ease) var(--cs-anim-delay) both;
+}
+[data-cs-anim='flip-up']:not(.cs-scroll-wait) {
+  animation: cs-flip-up var(--cs-anim-dur) var(--cs-anim-ease) var(--cs-anim-delay) both;
+}
+
+.cs-scroll-wait {
+  opacity: 0;
+}
+
+/* Ambient Motion (applies when entrance isn't playing or via animation override) */
+[data-cs-ambient='float'] {
+  animation: cs-ambient-float 3.8s ease-in-out infinite;
+}
+[data-cs-ambient='breathe'] {
+  animation: cs-ambient-breathe 3.6s ease-in-out infinite;
+}
+[data-cs-ambient='wiggle'] {
+  animation: cs-ambient-wiggle 2.8s ease-in-out infinite;
+}
+
+/* Hover Micro-Interactions */
+[data-cs-hover='lift'],
+[data-cs-hover='scale'],
+[data-cs-hover='tilt'],
+[data-cs-hover='bounce'],
+[data-cs-hover='shine'] {
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 260ms ease, box-shadow 260ms ease;
+}
+
+[data-cs-hover='lift']:hover {
+  transform: translateY(-6px) rotate(var(--cs-rotate, 0deg));
+}
+
+[data-cs-hover='scale']:hover {
+  transform: scale(1.045) rotate(var(--cs-rotate, 0deg));
+}
+
+[data-cs-hover='tilt']:hover {
+  transform: rotate(calc(var(--cs-rotate, 0deg) + 2.5deg)) scale(1.02);
+}
+
+[data-cs-hover='bounce']:hover {
+  transform: translateY(-4px) scale(1.03, 0.98) rotate(var(--cs-rotate, 0deg));
+}
+
+[data-cs-hover='shine'] {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-cs-hover='shine']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.34) 50%, transparent 70%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+[data-cs-hover='shine']:hover::after {
+  transform: translateX(110%);
+  transition: transform 620ms ease;
+}
+
+/* Static Rotation when no entrance/ambient anim is active */
+[data-cs-rotated='true']:not([data-cs-anim]):not([data-cs-ambient]) {
+  transform: rotate(var(--cs-rotate, 0deg));
+}
+
+/* ==========================================================================
+   Organic Non-Rectangular Shapes (clips BOTH visual AND pointer hit area!)
+   ========================================================================== */
+[data-cs-shape='pill'] {
+  border-radius: 9999px !important;
+}
+
+[data-cs-shape='blob-a'] {
+  border-radius: 62% 38% 54% 46% / 44% 58% 42% 56% !important;
+}
+
+[data-cs-shape='blob-b'] {
+  border-radius: 42% 58% 36% 64% / 56% 38% 62% 44% !important;
+}
+
+[data-cs-shape='arch'] {
+  border-radius: 999px 999px 24px 24px !important;
+}
+
+[data-cs-shape='pebble'] {
+  border-radius: 38% 62% 48% 52% / 52% 44% 56% 48% !important;
+}
+
+[data-cs-shape='hex'] {
+  clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+}
+
+[data-cs-shape='octagon'] {
+  clip-path: polygon(12% 0%, 88% 0%, 100% 18%, 100% 82%, 88% 100%, 12% 100%, 0% 82%, 0% 18%);
+}
+
+[data-cs-shape='diamond'] {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+[data-cs-shape='slant'] {
+  clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
+}
+
+[data-cs-shape='ticket'] {
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 38%, 95% 44%, 95% 56%, 100% 62%, 100% 100%,
+    0% 100%, 0% 62%, 5% 56%, 5% 44%, 0% 38%
+  );
+}
+
+[data-cs-shape='star'] {
+  clip-path: polygon(
+    50% 0%, 61% 22%, 85% 15%, 79% 38%, 99% 53%,
+    78% 65%, 83% 89%, 59% 81%, 48% 100%, 36% 80%,
+    13% 88%, 19% 63%, 0% 48%, 22% 37%, 17% 14%, 40% 21%
+  );
+}
+
+/* Silhouette-hugging selection outlines (instead of rectangular boxes!) */
+.cs-shape-node-hovered {
+  outline: none !important;
+  filter: drop-shadow(0 0 2px rgba(217, 83, 47, 0.72)) drop-shadow(0 0 6px rgba(217, 83, 47, 0.35));
+}
+
+.cs-shape-node-selected {
+  outline: none !important;
+  filter: drop-shadow(0 0 2px rgba(217, 83, 47, 0.95)) drop-shadow(0 0 5px rgba(217, 83, 47, 0.55));
+}
+
+/* Marquee Ticker */
+.cs-marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+.cs-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: cs-marquee-scroll var(--cs-marquee-dur, 18s) linear infinite;
+}
+
+.cs-marquee-track--reverse {
+  animation-direction: reverse;
+}
+
+.cs-marquee-wrap[data-pause='true']:hover .cs-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes cs-marquee-scroll {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}
+
+.cs-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding-right: 28px;
+  white-space: nowrap;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.cs-marquee-sep {
+  opacity: 0.45;
+  font-size: 0.75em;
+}
+
+/* Shaped Image / Vector Button */
+.cs-shape-btn-wrap {
+  display: flex;
+  width: 100%;
+  padding: 6px 0;
+}
+
+.cs-shape-btn-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 240ms ease;
+}
+
+.cs-shape-btn-stage--hit {
+  transform: scale(1.06);
+  filter: drop-shadow(0 12px 24px rgba(22, 24, 29, 0.22));
+}
+
+.cs-shape-btn-stage--pressed {
+  transform: scale(0.96);
+}
+
+.cs-shape-btn-mask-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.52;
+  border-radius: 4px;
+}
+
+.cs-shape-btn-svg {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cs-shape-btn-svg path {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+  transition: filter 220ms ease, transform 220ms ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cs-shape-btn-svg path:hover {
+  filter: brightness(1.06);
+}
+
+.cs-shape-btn-label-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  font-weight: 800;
+  text-align: center;
+  padding: 0 18%;
+  line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-cs-anim],
+  [data-cs-ambient],
+  .cs-marquee-track {
+    animation: none !important;
+  }
+}
